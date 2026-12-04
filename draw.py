@@ -125,8 +125,9 @@ def story_panel(d, box, kicker, color, headline, summary, icon):
     d.rectangle(box, fill=PANEL, outline=FAINT, width=1)
     ICONS[icon](d, x1 - 56, y0 + 10)
     d.text((x0 + 16, y0 + 12), kicker, font=font(SANS_B, 19), fill=color)
-    y = text_block(d, (x0 + 16, y0 + 42), headline, font(SANS_B, 26), INK, x1 - x0 - 32, 33)
-    text_block(d, (x0 + 16, y + 4), summary, font(SANS, 19), (52, 52, 55), x1 - x0 - 32, 25)
+    # Headline wraps short of the icon in the top-right corner.
+    y = text_block(d, (x0 + 16, y0 + 42), headline, font(SANS_B, 26), INK, x1 - x0 - 88, 33)
+    text_block(d, (x0 + 16, y + 6), summary, font(SANS, 19), (52, 52, 55), x1 - x0 - 32, 25)
 
 
 def main():
@@ -156,9 +157,9 @@ def main():
     text_block(
         d, (36, y + 8),
         "Exiled opposition leader Edmundo González lands in Caracas after two "
-        "years in Spain, following Maduro's removal from power. Crowds chanting "
-        "'elections now' greet him, alongside Nobel laureate María Corina Machado.",
-        font(SANS, 22), (52, 52, 55), 640, 29)
+        "years in Spain, following Maduro's removal. Crowds chant 'elections "
+        "now' as Nobel laureate María Corina Machado greets him.",
+        font(SANS, 21), (52, 52, 55), 640, 27)
 
     # Lead illustration: plane coming in over a crowd
     ix0, iy0, ix1, iy1 = 700, 208, 988, 452
@@ -181,43 +182,42 @@ def main():
             d.ellipse([cx, cy, cx + 13, cy + 13], fill=head)
             d.rectangle([cx - 1, cy + 13, cx + 14, cy + 22], fill=head)
     d.rectangle([ix0, iy1 - 14, ix1, iy1], fill=(52, 60, 74))
-    d.text((ix0 + 10, iy1 - 40), "CARACAS", font=font(SANS_B, 17), fill=(52, 60, 74))
+    d.text((ix0 + 10, iy0 + 10), "CARACAS", font=font(SANS_B, 17), fill=(52, 60, 74))
 
     d.line([36, 470, W - 36, 470], fill=INK, width=2)
 
     # ---- Grid of four
-    story_panel(d, (36, 486, 500, 648), "UKRAINE · WAR IN EUROPE", RED,
+    story_panel(d, (36, 486, 500, 656), "UKRAINE · WAR IN EUROPE", RED,
                 "KYIV MOURNS AFTER DEADLY STRIKES",
-                "Day of mourning for 13 killed in three days of Russian strikes. "
-                "Berlin pledges air-defence missiles after a drone hits its Kyiv embassy.",
+                "Day of mourning for 13 killed in Russian strikes; Berlin pledges missiles.",
                 "candle")
-    story_panel(d, (524, 486, 988, 648), "SOUTH KOREA · ASIA", BLUE,
+    story_panel(d, (524, 486, 988, 656), "SOUTH KOREA · ASIA", BLUE,
                 "YOON'S JAIL TERM CUT TO 23 YEARS",
-                "An appeals court reduces the ex-president's sentence in the North "
-                "Korea drone case tied to his failed martial-law bid.",
+                "Appeals court reduces his sentence in the drone case over martial law.",
                 "scales")
-    story_panel(d, (36, 664, 500, 826), "NORTH KOREA · ASIA", BLUE,
+    story_panel(d, (36, 672, 500, 842), "NORTH KOREA · ASIA", BLUE,
                 "KIM RETURNS FROM CHINA VISIT",
-                "Kim Jong Un crosses home by armoured train at dawn after talks "
-                "with Xi Jinping in Beijing on deepening ties.",
+                "Kim Jong Un returns by armoured train after talks with Xi in Beijing.",
                 "train")
-    story_panel(d, (524, 664, 988, 826), "CLIMATE · THE WORLD", GREEN,
+    story_panel(d, (524, 672, 988, 842), "CLIMATE · THE WORLD", GREEN,
                 "SUPER EL NIÑO TO LAST INTO 2027",
-                "The WMO warns the supersized El Niño will persist into 2027, "
-                "prolonging extreme-weather risks around the world.",
+                "WMO warns it will persist into 2027, prolonging extreme-weather risk.",
                 "thermo")
 
-    # ---- Mini band: Italy + markets
-    story_panel(d, (36, 842, 500, 928), "ITALY · EUROPE", (96, 52, 120),
-                "GENERAL STRIKE STOPS ITALY",
-                "Trains, ports and schools halt in a nationwide walkout.", "picket")
-    story_panel(d, (524, 842, 988, 928), "MARKETS · THE WORLD", OCHRE,
-                "OIL SLIDES, BITCOIN STEADIES",
-                "Brent falls $2 to $92.94; bitcoin holds near $93k as US jobs data looms.", "chart")
+    # ---- More of the day: Italy + markets, compact two-column band
+    for x0, kicker, color, body, icon in (
+        (36, "ITALY · EUROPE", (96, 52, 120),
+         "General strike halts trains, ports and schools across the country.", "picket"),
+        (524, "MARKETS · THE WORLD", OCHRE,
+         "Oil slides $2 a barrel; bitcoin steadies near $93k as US jobs data looms.", "chart"),
+    ):
+        ICONS[icon](d, x0, 862)
+        d.text((x0 + 60, 860), kicker, font=font(SANS_B, 18), fill=color)
+        text_block(d, (x0 + 60, 886), body, font(SANS, 19), (52, 52, 55), 404, 25)
 
     # ---- Footer ticker
-    d.rectangle([36, 942, W - 36, 990], fill=INK)
-    text_block(d, (52, 952),
+    d.rectangle([36, 930, W - 36, 990], fill=INK)
+    text_block(d, (52, 941),
                "ALSO TODAY — India passes the 33% women's reservation bill · "
                "Serbia's ruling party to boycott its presidential election · "
                "Iran claims a tanker hit a mine in Hormuz",
